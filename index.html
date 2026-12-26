@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Sathi Own Ears — Live Offline Speech</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <h1>Sathi Own Ears</h1>
+        <p class="sub">Nepali · English · Hindi · Japanese · Mixed — one mic, no language selector, 100% on-device</p>
+      </div>
+      <div class="badges">
+        <span id="offlineBadge" class="badge badge-wait">Caching…</span>
+        <span id="modelBadge" class="badge badge-wait">Loading model…</span>
+      </div>
+    </header>
+
+    <section id="progressWrap" class="progress-wrap">
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="progressText" class="progress-text">Starting offline speech engine…</div>
+    </section>
+
+    <section class="controls">
+      <button id="micBtn" class="mic-btn" disabled aria-label="Start or stop microphone">
+        <span class="mic-dot"></span>
+        <span id="micLabel">Loading…</span>
+      </button>
+      <div class="meter-wrap" aria-hidden="true">
+        <div id="meterBar" class="meter-bar"></div>
+      </div>
+      <div id="stats" class="stats">Audio never leaves your phone.</div>
+    </section>
+
+    <section class="transcript-card">
+      <div class="transcript-head">
+        <span>Live Transcript</span>
+        <div class="actions">
+          <button id="copyBtn" class="btn-sm" type="button">Copy</button>
+          <button id="clearBtn" class="btn-sm" type="button">Clear</button>
+        </div>
+      </div>
+      <div id="transcript" class="transcript" aria-live="polite">
+        <span class="placeholder">Tap the microphone and speak in Nepali, English, Hindi, Japanese, or mix them in one sentence…</span>
+      </div>
+    </section>
+
+    <section class="samples-card">
+      <div class="samples-head">
+        <span>Try held-out public clips (runs offline in browser)</span>
+        <label class="file-btn">
+          <span>Audio file</span>
+          <input id="fileInput" type="file" accept="audio/*" hidden />
+        </label>
+      </div>
+      <div id="sampleList" class="sample-list"></div>
+    </section>
+
+    <footer class="foot">
+      <span id="metaFoot">Sathi Zipformer2-small INT8 (36 MB) · 100% on-device · <a href="ATTRIBUTION.md" target="_blank" rel="noopener">Licenses &amp; CC-BY Credits</a></span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
