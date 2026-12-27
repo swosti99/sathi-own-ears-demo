@@ -55,12 +55,23 @@ function renderTranscript() {
 
 async function verifyOfflineCache() {
   try {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return false;
     const cache = await caches.open("sathi-own-ears-v2");
     const required = [
       "./index.html",
+      "./ATTRIBUTION.md",
+      "./app.js",
+      "./asr-worker.js",
+      "./sherpa-onnx-asr.js",
+      "./sherpa-onnx-wasm-main-asr.js",
       "./sherpa-onnx-wasm-main-asr.wasm",
       "./sherpa-onnx-wasm-main-asr.data",
       "./samples/clips.json",
+      "./samples/ne_mixed.wav",
+      "./samples/ne_pure.wav",
+      "./samples/en.wav",
+      "./samples/hi.wav",
+      "./samples/ja.wav",
     ];
     for (const url of required) {
       const hit = await cache.match(url, { ignoreSearch: true });
