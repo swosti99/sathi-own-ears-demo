@@ -55,7 +55,7 @@ function renderTranscript() {
 
 async function verifyOfflineCache() {
   try {
-    const cache = await caches.open("sathi-own-ears-v1");
+    const cache = await caches.open("sathi-own-ears-v2");
     const required = [
       "./index.html",
       "./sherpa-onnx-wasm-main-asr.wasm",

@@ -1,6 +1,6 @@
 // Cache-first Service Worker for Sathi Own Ears (strict offline verification, scoped cache prefix)
 const CACHE_PREFIX = "sathi-own-ears-";
-const CACHE_NAME = "sathi-own-ears-v1";
+const CACHE_NAME = "sathi-own-ears-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
